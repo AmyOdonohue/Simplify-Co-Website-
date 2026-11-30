@@ -530,3 +530,12 @@ a.summit-speaker:hover{text-decoration-color:currentColor;}
   .summit-hosts-inline{grid-template-columns:1fr 1fr;}
   .summit-hosts-inline li{padding:12px;}
 }
+
+/* Work Redesign Method page */
+.wrm-align-start{align-items:start;}
+.wrm-steps{grid-template-columns:repeat(3,1fr);}
+.wrm-steps .summit-session p{display:block;color:var(--ink-soft);}
+.wrm-steps .tm,.summit-hero .tm,.summit-audience .tm{font-size:0.6em;}
+@media (max-width:900px){
+  .wrm-steps{grid-template-columns:1fr;}
+}
