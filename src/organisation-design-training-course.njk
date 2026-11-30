@@ -43,8 +43,15 @@ headExtra: |
       </li>
     </ul>
 
+    <div class="hero-dates-label">Upcoming public masterclass dates</div>
+    <div class="hero-dates odm-dates">
+      {%- for d in site.masterclassDates %}
+      <a href="{{ site.masterclassUrl }}" target="_blank" rel="noopener" class="date-pill"><b>{{ d }}</b><span class="visually-hidden"> (book tickets, opens in a new tab)</span></a>
+      {%- endfor %}
+    </div>
+
     <div class="hero-ctas">
-      <a href="{{ site.trainingUrl }}" target="_blank" rel="noopener" class="btn btn-primary">Register for a public masterclass{{ newTab | safe }}</a>
+      <a href="{{ site.masterclassUrl }}" target="_blank" rel="noopener" class="btn btn-primary">Register for a public masterclass{{ newTab | safe }}</a>
       <a href="{{ inhouseUrl }}" class="btn btn-ghost">Enquire about an in-house program</a>
     </div>
   </div>
@@ -108,7 +115,7 @@ headExtra: |
     <h2>Join a public masterclass or bring it in-house</h2>
     <p>Join one of our monthly public masterclasses, or contact us for a customised in-house two-day program for your team.</p>
     <div class="hero-ctas odm-cta-row">
-      <a href="{{ site.trainingUrl }}" target="_blank" rel="noopener" class="btn btn-light">Register for a public masterclass{{ newTab | safe }}</a>
+      <a href="{{ site.masterclassUrl }}" target="_blank" rel="noopener" class="btn btn-light">Register for a public masterclass{{ newTab | safe }}</a>
       <a href="{{ inhouseUrl }}" class="btn btn-outline-light">Enquire about in-house</a>
     </div>
   </div>
