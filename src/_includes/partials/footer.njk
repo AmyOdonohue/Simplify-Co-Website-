@@ -8,9 +8,6 @@
       <nav class="footer-links" aria-label="Footer">
         {%- for item in site.nav %}
         <a href="{{ item.url }}"{% if item.url == path %} aria-current="page"{% endif %}>{{ item.label }}</a>
-        {%- for child in item.children %}
-        <a href="{{ child.url }}"{% if child.url == path %} aria-current="page"{% endif %}>{{ child.label }}</a>
-        {%- endfor %}
         {%- endfor %}
       </nav>
     </div>
