@@ -36,7 +36,8 @@
   }
 
   var enquiries = {
-    'role-declutter-demo': "I'd like to book a 30-minute Role Declutter demo."
+    'role-declutter-demo': "I'd like to book a 30-minute Role Declutter demo.",
+    'od-masterclass-inhouse': "I'd like to find out about a customised in-house Mastering Organisation Design Masterclass for our team."
   };
   var message = document.getElementById('message');
   var enquiry = new URLSearchParams(window.location.search).get('enquiry');

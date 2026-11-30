@@ -555,3 +555,9 @@ a.summit-speaker:hover{text-decoration-color:currentColor;}
     border-bottom:1px solid var(--line);
   }
 }
+
+/* OD Masterclass page */
+.summit-session p.odm-text{display:block;color:var(--ink-soft);}
+.odm-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.odm-grid li{background:var(--paper);}
+.odm-cta-row{justify-content:center;margin-bottom:0;}
