@@ -5,7 +5,24 @@
     </a>
     <nav class="navlinks" id="site-nav" aria-label="Main">
       {%- for item in site.nav %}
+      {%- if item.children %}
+      {%- set inSection = false %}
+      {%- for child in item.children %}{% if child.url == path %}{% set inSection = true %}{% endif %}{% endfor %}
+      <div class="nav-dropdown">
+        <a href="{{ item.url }}"{% if item.url == path %} aria-current="page"{% elif inSection %} class="nav-section-current"{% endif %}>{{ item.label }}</a>
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-{{ loop.index }}">
+          <span class="visually-hidden">Show {{ item.label }} pages</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="nav-submenu" id="nav-sub-{{ loop.index }}">
+          {%- for child in item.children %}
+          <li><a href="{{ child.url }}"{% if child.url == path %} aria-current="page"{% endif %}>{{ child.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- else %}
       <a href="{{ item.url }}"{% if item.url == path %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endif %}
       {%- endfor %}
     </nav>
     <div class="nav-cta">
