@@ -8,6 +8,41 @@
     });
   }
 
+  var dropdowns = document.querySelectorAll('.nav-dropdown');
+  function closeDropdowns(except) {
+    dropdowns.forEach(function (d) {
+      if (d === except) return;
+      d.classList.remove('open');
+      var b = d.querySelector('.nav-dropdown-toggle');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  dropdowns.forEach(function (d) {
+    var btn = d.querySelector('.nav-dropdown-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = d.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      closeDropdowns(d);
+    });
+    d.addEventListener('focusout', function (e) {
+      if (!d.contains(e.relatedTarget)) closeDropdowns();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-dropdown')) closeDropdowns();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openOne = document.querySelector('.nav-dropdown.open');
+    if (openOne) {
+      closeDropdowns();
+      var b = openOne.querySelector('.nav-dropdown-toggle');
+      if (b) b.focus();
+    }
+  });
+
   function netlifySubmit(form, successHtml, errorText) {
     if (!form) return;
     form.addEventListener('submit', function (e) {
@@ -36,7 +71,8 @@
   }
 
   var enquiries = {
-    'role-declutter-demo': "I'd like to book a 30-minute Role Declutter demo."
+    'role-declutter-demo': "I'd like to book a 30-minute Role Declutter demo.",
+    'od-masterclass-inhouse': "I'd like to find out about a customised in-house Mastering Organisation Design Masterclass for our team."
   };
   var message = document.getElementById('message');
   var enquiry = new URLSearchParams(window.location.search).get('enquiry');
